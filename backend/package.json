@@ -1,0 +1,7 @@
+{
+    "name": "ckmon-backend",
+    "private": true,
+    "scripts": {
+        "dev": "air"
+    }
+}
