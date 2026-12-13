@@ -3,11 +3,17 @@ package main
 import (
 	"log"
 	"net/http"
+	"os"
 )
 
 func main() {
 	registerRoutes()
 
-	log.Println("Starting server at http://127.0.0.1:8080/health")
-	log.Fatal(http.ListenAndServe("127.0.0.1:8080", nil))
+	addr := os.Getenv("BACKEND_ADDRESS")
+	if addr == "" {
+		addr = "127.0.0.1:5001"
+	}
+
+	log.Printf("Starting server at http://%s/health", addr)
+	log.Fatal(http.ListenAndServe(addr, nil))
 }

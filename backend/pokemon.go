@@ -8,6 +8,10 @@ import (
 	"strings"
 )
 
+func DefaultHandler(w http.ResponseWriter, r *http.Request) {
+	w.Write([]byte("ok"))
+}
+
 func HealthHandler(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("ok"))
 }

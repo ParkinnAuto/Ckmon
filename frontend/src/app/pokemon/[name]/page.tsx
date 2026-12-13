@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import styles from "./detail.module.css";
 
+const backendUrl = process.env.BACKEND_URL ?? "http://127.0.0.1:5001";
+
 type PokemonDetail = {
   id: number;
   name: string;
@@ -31,7 +33,7 @@ const maxBaseStat = 255;
 async function PokemonDetails({ params }: DetailPageProps) {
   const { name } = await params;
   const response = await fetch(
-    `http://127.0.0.1:8080/pokemon/${encodeURIComponent(name)}`,
+    `${backendUrl}/pokemon/${encodeURIComponent(name)}`,
   );
 
   if (!response.ok) {

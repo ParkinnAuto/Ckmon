@@ -1,7 +1,10 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import PokemonCard from "./components/PokemonCard";
 import styles from "./page.module.css";
+
+const backendUrl = process.env.BACKEND_URL ?? "http://127.0.0.1:5001";
 
 const pageSize = 20;
 const pageButton =
@@ -81,7 +84,7 @@ async function PokemonFilters({ searchParams }: SearchProps) {
 async function loadPokemonImage(name: string) {
   try {
     const response = await fetch(
-      `http://127.0.0.1:8080/pokemon/${encodeURIComponent(name)}`,
+      `${backendUrl}/pokemon/${encodeURIComponent(name)}`,
       { signal: AbortSignal.timeout(5000) },
     );
     if (!response.ok) return null;
@@ -114,7 +117,7 @@ async function PokemonCards({
   });
   if (query) params.set("q", query);
   if (activeType) params.set("type", activeType);
-  const response = await fetch(`http://127.0.0.1:8080/pokemon?${params}`);
+  const response = await fetch(`${backendUrl}/pokemon?${params}`);
 
   if (!response.ok) {
     return <p>Fail loading the data</p>;
@@ -184,7 +187,17 @@ export default function Home({ searchParams }: PageProps<"/">) {
           <span className={styles.birds} />
         </div>
         <div className={styles.heroContent}>
-          <h1>CKmon</h1>
+          <div className={styles.brand}>
+            <Image
+              src="/icon.png"
+              alt=""
+              width={112}
+              height={112}
+              className={styles.brandLogo}
+              unoptimized
+            />
+            <h1>CKmon</h1>
+          </div>
           <Suspense fallback={<div className={styles.search} aria-hidden="true" />}>
             <PokemonSearch searchParams={searchParams} />
           </Suspense>

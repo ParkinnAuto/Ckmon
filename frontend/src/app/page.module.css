@@ -67,6 +67,21 @@
   text-align: center;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.5rem, 3vw, 1.25rem);
+  margin-bottom: 2rem;
+}
+
+.brandLogo {
+  width: clamp(3.5rem, 20vw, 7rem);
+  height: auto;
+  flex: none;
+  filter: drop-shadow(3px 4px 0 #273d2255);
+}
+
 .sky {
   position: absolute;
   z-index: -1;
@@ -109,7 +124,7 @@
 }
 
 .hero h1 {
-  margin: 0 0 2rem;
+  margin: 0;
   color: #fbfbc9;
   font: 900 clamp(3.5rem, 12vw, 7rem) / 0.95 var(--font-geist-mono, monospace), monospace;
   letter-spacing: -0.12em;

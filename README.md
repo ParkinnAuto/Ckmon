@@ -29,7 +29,7 @@ cd backend
 go run .
 ```
 
-The API listens at [http://127.0.0.1:8080](http://127.0.0.1:8080). If [Air](https://github.com/air-verse/air) is installed and available on your PATH, you can run `npm run dev` from `backend/` for automatic restarts.
+The API listens at [http://127.0.0.1:5001](http://127.0.0.1:5001). If [Air](https://github.com/air-verse/air) is installed and available on your PATH, you can run `npm run dev` from `backend/` for automatic restarts.
 
 **Terminal 2 · Start Next.js**
 
@@ -41,7 +41,7 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Keep both terminals running while using the app.
+Open [http://localhost:3001](http://localhost:3001). Keep both terminals running while using the app.
 
 ## API endpoints
 

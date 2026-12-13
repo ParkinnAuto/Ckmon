@@ -5,6 +5,8 @@ import (
 )
 
 func registerRoutes() {
+	http.HandleFunc("/", DefaultHandler)
+
 	http.HandleFunc("/health", HealthHandler)
 
 	http.HandleFunc("/pokemon", PokemonListHandler)
