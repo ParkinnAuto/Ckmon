@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import PokemonCard from "./components/PokemonCard";
+import PokemonSearchBox from "./components/PokemonSearchBox";
 import styles from "./page.module.css";
 
 const backendUrl = process.env.BACKEND_URL ?? "http://127.0.0.1:5001";
@@ -40,19 +41,11 @@ async function PokemonSearch({ searchParams }: SearchProps) {
   const activeType = selectedType(type);
 
   return (
-    <form action="/" method="get" className={styles.search}>
-      {activeType && <input type="hidden" name="type" value={activeType} />}
-      <span className={styles.searchIcon} aria-hidden="true" />
-      <input
-        key={query}
-        type="search"
-        name="q"
-        autoComplete="off"
-        defaultValue={query}
-        aria-label="Search Pokémon"
-        placeholder="search pokemon"
-      />
-    </form>
+    <PokemonSearchBox
+      key={JSON.stringify([query, activeType])}
+      initialQuery={query}
+      activeType={activeType}
+    />
   );
 }
 

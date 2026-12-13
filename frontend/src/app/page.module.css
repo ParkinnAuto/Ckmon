@@ -32,7 +32,7 @@
 .hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  z-index: 2;
   display: grid;
   place-items: center;
   min-height: 22rem;
@@ -178,6 +178,42 @@
 
 .search input::placeholder {
   color: #516747;
+}
+
+.searchBox {
+  position: relative;
+}
+
+.suggestions {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  top: calc(100% + .5rem);
+  max-height: 17rem;
+  overflow-y: auto;
+  border: 2px solid #344a29;
+  border-radius: .625rem;
+  background: #fafad6;
+  box-shadow: 4px 4px #344a29;
+  text-align: left;
+}
+
+.suggestions li + li {
+  border-top: 1px solid #cad5a2;
+}
+
+.suggestions a {
+  display: block;
+  padding: .62rem 1rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.suggestions a:hover,
+.suggestions a:focus-visible {
+  background: #dfecad;
+  outline-offset: -3px;
 }
 
 .content {
